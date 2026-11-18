@@ -468,6 +468,7 @@ export const menuItems = [
     description: 'Lomito cubierto con fondue de queso mozzarella. Incluye acompañante y ensalada.',
     image: '/plato_lomito_gratinado.webp'
   },
+  /*
   {
     id: 'pl_parmigiana',
     name: 'Pechuga a la Parmigiana',
@@ -476,6 +477,7 @@ export const menuItems = [
     description: 'Pechuga gratinada con salsa y queso. Incluye acompañante y ensalada.',
     image: '/plato_parmigiana.webp'
   },
+  */
   {
     id: 'pl_pollo_crema',
     name: 'Pollo Plancha / Crispy en Crema',

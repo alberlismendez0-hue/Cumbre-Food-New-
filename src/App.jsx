@@ -507,11 +507,7 @@ function App() {
  const deliveryCost = selectedZone ? selectedZone.price : 0;
 
 // Descuento del 10% si se aplicó el cupón CUMBREMDA
-// Descuento del 10% si se aplicó el cupón CUMBRE7K
-  const discountAmount = useMemo(() => {
-    if (appliedCoupon === 'CUMBRE7K') {
-      return subtotal * 0.10;
-    }
+const discountAmount = useMemo(() => {
     return 0;
   }, [appliedCoupon, subtotal]);
 
@@ -526,38 +522,11 @@ const handleApplyCoupon = () => {
     setCouponError('');
     if (!code) return;
 
-    if (code === 'CUMBREMDA') {
+    if (code === 'CUMBREMDA' || code === 'CUMBRE7K') {
       setAppliedCoupon(null);
       setCouponError('Este cupón ha vencido.');
       return;
     }
-    // Nuevo cupón CUMBRE7K (Válido de martes a viernes)
-    if (code === 'CUMBRE7K') {
-      const now = new Date();
-      const vzlaDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/Caracas' }));
-      const day = vzlaDate.getDay(); // 0: Domingo, 1: Lunes, 2: Martes, 3: Miércoles, 4: Jueves, 5: Viernes, 6: Sábado
-
-      // Días válidos: Martes (2), Miércoles (3), Jueves (4) y Viernes (5)
-      const isValidDay = day >= 2 && day <= 5;
-
-      if (!isValidDay) {
-        setAppliedCoupon(null);
-        setCouponError('Este cupón solo es válido de martes a viernes.');
-        return;
-      }
-
-      // Validar si ya se usó en el dispositivo (opcional)
-      const alreadyUsed = localStorage.getItem('cumbre_coupon_used_CUMBRE7K');
-      if (alreadyUsed) {
-        setCouponError('Este cupón ya fue utilizado en este dispositivo.');
-        return;
-      }
-
-      setAppliedCoupon('CUMBRE7K');
-      setCouponError('');
-      return;
-    }
-
 
     setAppliedCoupon(null);
     setCouponError('Cupón inválido o no reconocido.');
