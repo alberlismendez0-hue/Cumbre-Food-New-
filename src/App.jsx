@@ -95,7 +95,7 @@ const DAILY_PROMOS = [
   {
     id: 'promo-bf-pico-espejo',
     days: [5, 0], // Viernes y Domingo
-    name: 'Promo Black Friday - Pico Espejo',
+    name: 'Pico Espejo - Promo Black Friday',
     image: '/promoblackfriday1.webp',
     type: 'combo_qty',
     options: [
@@ -108,7 +108,7 @@ const DAILY_PROMOS = [
   {
     id: 'promo-bf-pico-bonpland',
     days: [5, 0], // Viernes y Domingo
-    name: 'Promo Black Friday - Pico Bonpland',
+    name: 'Pico Bonpland - Promo Black Friday',
     image: '/promoblackfriday2.webp',
     type: 'combo_qty',
     options: [
@@ -235,7 +235,7 @@ function App() {
 
     if (activePromo.type === 'combo_qty') {
       const opt = activePromo.options[promoSelectionIndex] || activePromo.options[0];
-      finalName = opt.label;
+      finalName = activePromo.name;
       finalPrice = opt.price;
       finalDetails.push({ label: 'Opción Promo', value: opt.label });
     } else if (activePromo.type === 'choice') {
@@ -2342,7 +2342,7 @@ const handleApplyCoupon = () => {
                 className="badge bg-warning text-dark fw-black text-uppercase px-3 py-1"
                 style={{ fontSize: '0.74rem', letterSpacing: '0.5px' }}
               >
-                🔥 PROMO EXCLUSIVA DE HOY
+                🔥 PROMO BLACK FRIDAY 
               </span>
             </div>
           
