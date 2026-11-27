@@ -210,11 +210,12 @@ function App() {
   const [promoMeatChoice, setPromoMeatChoice] = useState('Carne');
 
   // Abre el modal siempre que haya promo para hoy al cargar/recargar la página
+ // Abre el modal siempre que haya promo para hoy al cargar/recargar la página (después del aviso de cerrado si aplica)
   useEffect(() => {
-    if (todayPromos.length > 0) {
+    if (todayPromos.length > 0 && !showClosedModal) {
       setShowPromoModal(true);
     }
-  }, [todayPromos]);
+  }, [todayPromos, showClosedModal]);
 
   // Cierra el modal sin guardarlo en sessionStorage para que vuelva a salir al recargar
   const handleClosePromoModal = () => {
@@ -2526,14 +2527,17 @@ const handleApplyCoupon = () => {
                       maxWidth: '340px'
                     }}
                   >
-                    <p className="text-warning fw-bold mb-1" style={{ fontSize: '0.95rem' }}>
+                    <p className="text-warning fw-bold mb-2 text-center" style={{ fontSize: '0.95rem' }}>
                       Hoy estamos recargando baterías y afinando la parrilla ⚡
                     </p>
-                    <p className="text-light small mb-0" style={{ fontSize: '0.84rem' }}>
-                      Nos tomamos este sábado libre para volver mañana domingo con todo el sabor y nuestras promos de Black Friday. ¡Guarda el antojo!
+                    <p className="text-light small mb-2 text-center" style={{ fontSize: '0.84rem', lineHeight: '1.45' }}>
+                      Nos tomamos este sábado libre para volver mañana domingo con todo el sabor y nuestras promos de Black Friday.
+                    </p>
+                    <p className="text-warning fw-bold small mb-0 text-center" style={{ fontSize: '0.88rem' }}>
+                      ¡Guarda el antojo! 
                     </p>
                   </div>
-                  <p className="text-secondary small mb-4" style={{ fontSize: '0.8rem' }}>
+                  <p className="text-secondary small mb-4 text-center mx-auto" style={{ fontSize: '0.8rem', maxWidth: '330px' }}>
                     Puedes explorar el menú o dejar tu pedido pre-ordenado para mañana domingo desde la 1:00 PM.
                   </p>
                 </>
