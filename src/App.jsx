@@ -201,7 +201,11 @@ const generateOrderId = () => {
 function App() {
   const [checkoutStep, setCheckoutStep] = useState(1);
   const [copiedText, setCopiedText] = useState(false);
- // Control de la promo del día
+
+  const [isOpen] = useState(() => checkIsOpen());
+  const [showClosedModal, setShowClosedModal] = useState(() => !checkIsOpen());
+
+  // Control de la promo del día
   const [todayPromos] = useState(() => getTodayPromos());
   const [currentPromoIndex, setCurrentPromoIndex] = useState(0);
   const activePromo = todayPromos[currentPromoIndex] || null;
@@ -209,8 +213,7 @@ function App() {
   const [promoSelectionIndex, setPromoSelectionIndex] = useState(0);
   const [promoMeatChoice, setPromoMeatChoice] = useState('Carne');
 
-  // Abre el modal siempre que haya promo para hoy al cargar/recargar la página
- // Abre el modal siempre que haya promo para hoy al cargar/recargar la página (después del aviso de cerrado si aplica)
+  // Abre el modal siempre que haya promo para hoy al cargar/recargar la página (después del aviso de cerrado si aplica)
   useEffect(() => {
     if (todayPromos.length > 0 && !showClosedModal) {
       setShowPromoModal(true);
@@ -315,8 +318,6 @@ function App() {
     }).format(bsAmount);
   };
 
-  const [isOpen] = useState(() => checkIsOpen());
-  const [showClosedModal, setShowClosedModal] = useState(() => !checkIsOpen());
 
   const [cart, setCart] = useState(() => {
     try {
