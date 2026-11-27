@@ -2463,7 +2463,7 @@ const handleApplyCoupon = () => {
         const isSpecialSaturday =
           new Date(
             new Date().toLocaleString('en-US', { timeZone: 'America/Caracas' })
-          ).getDay() === 6;
+          ).getDay() === 5;
 
         return (
           <Modal
