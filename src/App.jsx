@@ -96,7 +96,7 @@ const DAILY_PROMOS = [
     id: 'promo-bf-pico-espejo',
     days: [5, 0], // Viernes y Domingo
     name: 'Pico Espejo - Promo Black Friday',
-    image: '/promoblackfriday1.webp',
+    image: '/promoblackfriday2.webp',
     type: 'combo_qty',
     options: [
       { label: '1 Carne + Papas ($7.50)', qty: 1, price: 7.5 },
@@ -109,7 +109,7 @@ const DAILY_PROMOS = [
     id: 'promo-bf-pico-bonpland',
     days: [5, 0], // Viernes y Domingo
     name: 'Pico Bonpland - Promo Black Friday',
-    image: '/promoblackfriday2.webp',
+    image: '/promoblackfriday1.webp',
     type: 'combo_qty',
     options: [
       { label: 'Solo Hamburguesa ($6.99)', qty: 1, price: 6.99 },
