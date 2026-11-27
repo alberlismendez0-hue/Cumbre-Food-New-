@@ -66,6 +66,7 @@ const DAILY_PROMOS = [
     ],
     description: '1 por $6.50 o 2 por $12.00.'
   },
+  /*
   {
     id: 'promo-sanguchito-viernes',
     days: [5], // Viernes
@@ -78,6 +79,7 @@ const DAILY_PROMOS = [
     ],
     description: '1 por $7.00 o 2 por $12.00.'
   },
+  */
   /*
   {
     id: 'promo-carne-pollo-domingo',
@@ -88,9 +90,9 @@ const DAILY_PROMOS = [
     price: 6.0,
     choices: ['Carne', 'Pollo'],
     description: 'Elige tu favorita entre Carne o Pollo por solo $6.00.'
-  }
+  },
   */
-{
+  {
     id: 'promo-bf-pico-espejo',
     days: [5, 0], // Viernes y Domingo
     name: 'Promo Black Friday - Pico Espejo',
@@ -114,15 +116,15 @@ const DAILY_PROMOS = [
       { label: 'Combo con Papas y Refresco ($10.00)', qty: 1, price: 10.0 }
     ],
     description: 'Pan de papa 80g, 140g pechuga a la plancha, stick fries, salsa blanca con champiñones y tocineta, queso de año y pimienta.'
-  },
+  }
 ];
 
-const getTodayPromo = () => {
+const getTodayPromos = () => {
   const venezuelaDate = new Date(
     new Date().toLocaleString('en-US', { timeZone: 'America/Caracas' })
   );
   const currentDay = venezuelaDate.getDay();
-  return DAILY_PROMOS.find((p) => p.days.includes(currentDay)) || null;
+  return DAILY_PROMOS.filter((p) => p.days.includes(currentDay));
 };
 // Datos oficiales de pago de Cumbre Food
 const PAYMENT_INFO = {
@@ -182,7 +184,10 @@ const generateOrderId = () => {
   const currentTime = hours + minutes / 60;
 
   // Lunes (1): Cerrado todo el día
-  if (day === 1) return false;
+  /*if (day === 1) return false;
+  */
+  // Lunes (1) o Sábado (6 - cierre especial): Cerrado todo el día
+  if (day === 1 || day === 6) return false;
 
   // Martes (2): 5:00 PM (17:00) a 10:00 PM (22:00)
   if (day === 2) {
@@ -196,18 +201,20 @@ const generateOrderId = () => {
 function App() {
   const [checkoutStep, setCheckoutStep] = useState(1);
   const [copiedText, setCopiedText] = useState(false);
-  // Control de la promo del día
- const [activePromo] = useState(() => getTodayPromo());
+ // Control de la promo del día
+  const [todayPromos] = useState(() => getTodayPromos());
+  const [currentPromoIndex, setCurrentPromoIndex] = useState(0);
+  const activePromo = todayPromos[currentPromoIndex] || null;
   const [showPromoModal, setShowPromoModal] = useState(false);
   const [promoSelectionIndex, setPromoSelectionIndex] = useState(0);
   const [promoMeatChoice, setPromoMeatChoice] = useState('Carne');
 
   // Abre el modal siempre que haya promo para hoy al cargar/recargar la página
   useEffect(() => {
-    if (activePromo) {
+    if (todayPromos.length > 0) {
       setShowPromoModal(true);
     }
-  }, [activePromo]);
+  }, [todayPromos]);
 
   // Cierra el modal sin guardarlo en sessionStorage para que vuelva a salir al recargar
   const handleClosePromoModal = () => {
@@ -2333,6 +2340,29 @@ const handleApplyCoupon = () => {
                 🔥 PROMO EXCLUSIVA DE HOY
               </span>
             </div>
+            {/* Selector entre Flyer 1 y Flyer 2 cuando hay más de una promo */}
+            {todayPromos.length > 1 && (
+              <div className="d-flex justify-content-center gap-2 mb-2">
+                {todayPromos.map((promo, idx) => (
+                  <button
+                    key={promo.id}
+                    type="button"
+                    onClick={() => {
+                      setCurrentPromoIndex(idx);
+                      setPromoSelectionIndex(0);
+                    }}
+                    className={`btn btn-sm rounded-pill px-3 fw-bold ${
+                      currentPromoIndex === idx
+                        ? 'btn-warning text-dark'
+                        : 'btn-outline-warning text-light'
+                    }`}
+                    style={{ fontSize: '0.76rem' }}
+                  >
+                    {idx === 0 ? '🍔 1. Pico Espejo' : '🍗 2. Pico Bonpland'}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Imagen del Folleto más amplia para lectura clara */}
             <div
@@ -2360,7 +2390,7 @@ const handleApplyCoupon = () => {
 
             {/* Selector de opciones para Jueves y Viernes (1x o 2x) */}
             {activePromo.type === 'combo_qty' && (
-              <div className="d-flex justify-content-center gap-2 mb-2">
+              <div className="d-flex flex-wrap justify-content-center gap-2 mb-2">
                 {activePromo.options.map((opt, idx) => (
                   <button
                     key={idx}
@@ -2446,112 +2476,146 @@ const handleApplyCoupon = () => {
       )}
 
       {/* MODAL HORARIOS / GLASSMORPHISM */}
-      <Modal
-        show={showClosedModal}
-        onHide={() => setShowClosedModal(false)}
-        centered
-        backdrop="static"
-        keyboard={false}
-        contentClassName="border-0 bg-transparent"
-      >
-        <div
-          className="p-4 p-md-5 text-center text-white position-relative"
-          style={{
-            backgroundColor: 'rgba(18, 15, 13, 0.88)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-            borderRadius: '28px',
-            border: '1px solid rgba(217, 119, 6, 0.35)',
-            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75)'
-          }}
-        >
-          <div className="d-flex justify-content-center mb-3">
+      {(() => {
+        const isSpecialSaturday =
+          new Date(
+            new Date().toLocaleString('en-US', { timeZone: 'America/Caracas' })
+          ).getDay() === 6;
+
+        return (
+          <Modal
+            show={showClosedModal}
+            onHide={() => setShowClosedModal(false)}
+            centered
+            backdrop="static"
+            keyboard={false}
+            contentClassName="border-0 bg-transparent"
+          >
             <div
-              className="d-flex align-items-center justify-content-center rounded-circle p-2"
+              className="p-4 p-md-5 text-center text-white position-relative"
               style={{
-                width: '84px',
-                height: '84px',
-                backgroundColor: 'rgba(217, 119, 6, 0.12)',
-                border: '2px solid #d97706',
-                boxShadow: '0 0 20px rgba(217, 119, 6, 0.3)'
+                backgroundColor: 'rgba(18, 15, 13, 0.88)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                borderRadius: '28px',
+                border: '1px solid rgba(217, 119, 6, 0.35)',
+                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75)'
               }}
             >
-              <img 
-                src="/logocumbrefood.png" 
-                alt="Cumbre" 
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
-              />
+              <div className="d-flex justify-content-center mb-3">
+                <div
+                  className="d-flex align-items-center justify-content-center rounded-circle p-2"
+                  style={{
+                    width: '84px',
+                    height: '84px',
+                    backgroundColor: 'rgba(217, 119, 6, 0.12)',
+                    border: '2px solid #d97706',
+                    boxShadow: '0 0 20px rgba(217, 119, 6, 0.3)'
+                  }}
+                >
+                  <img 
+                    src="/logocumbrefood.png" 
+                    alt="Cumbre" 
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
+                  />
+                </div>
+              </div>
+
+              <h2
+                className="fw-black text-uppercase mb-2"
+                style={{
+                  color: '#f87171',
+                  letterSpacing: '1px',
+                  fontWeight: '900',
+                  fontSize: '1.65rem'
+                }}
+              >
+                {isSpecialSaturday ? '¡PAUSA EN LA CUMBRE! 🔥🍔' : '¡HOLA! ESTAMOS CERRADOS'}
+              </h2>
+
+              {isSpecialSaturday ? (
+                <>
+                  <div
+                    className="p-3 mb-3 rounded-4 text-center mx-auto"
+                    style={{
+                      backgroundColor: 'rgba(217, 119, 6, 0.12)',
+                      border: '1px solid rgba(217, 119, 6, 0.35)',
+                      maxWidth: '340px'
+                    }}
+                  >
+                    <p className="text-warning fw-bold mb-1" style={{ fontSize: '0.95rem' }}>
+                      Hoy estamos recargando baterías y afinando la parrilla ⚡
+                    </p>
+                    <p className="text-light small mb-0" style={{ fontSize: '0.84rem' }}>
+                      Nos tomamos este sábado libre para volver mañana domingo con todo el sabor y nuestras promos de Black Friday. ¡Guarda el antojo!
+                    </p>
+                  </div>
+                  <p className="text-secondary small mb-4" style={{ fontSize: '0.8rem' }}>
+                    Puedes explorar el menú o dejar tu pedido pre-ordenado para mañana domingo desde la 1:00 PM.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-secondary small mb-3">Nuestro horario de atención es:</p>
+
+                  <div
+                    className="p-3 mb-3 rounded-4 text-start mx-auto"
+                    style={{
+                      backgroundColor: 'rgba(28, 23, 19, 0.65)',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      maxWidth: '340px',
+                      fontSize: '0.85rem'
+                    }}
+                  >
+                    {/* HORARIO DE ATENCIÓN DESGLOSADO */}
+                    <div 
+                      className="p-3 rounded-3 mb-3 text-start d-flex flex-column gap-2"
+                      style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.08)' }}
+                    >
+                      <div className="d-flex justify-content-between align-items-center">
+                        <span className="text-secondary small">Lunes:</span>
+                        <span className="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25">Cerrado</span>
+                      </div>
+                      <div className="d-flex justify-content-between align-items-center">
+                        <span className="text-secondary small">Martes:</span>
+                        <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
+                      </div>
+                      <div className="d-flex justify-content-between align-items-center">
+                        <span className="text-secondary small">Miércoles a Domingo:</span>
+                        <span className="text-warning fw-bold small">1:00 PM – 10:00 PM</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="fw-semibold text-light mb-1" style={{ fontSize: '0.92rem' }}>
+                    Estamos cerrados por ahora, pero puedes pre-ordenar tu pedido.
+                  </p>
+                  <p className="text-secondary small mb-4" style={{ fontSize: '0.8rem' }}>
+                    Tu orden quedará registrada y se preparará en cuanto abramos parrilla.
+                  </p>
+                </>
+              )}
+
+              <button
+                type="button"
+                className="btn w-100 py-3 fw-bold text-uppercase"
+                style={{
+                  backgroundColor: '#d97706',
+                  color: '#ffffff',
+                  borderRadius: '9999px',
+                  fontSize: '0.95rem',
+                  letterSpacing: '1px',
+                  border: 'none',
+                  boxShadow: '0 0 20px rgba(217, 119, 6, 0.45)'
+                }}
+                onClick={() => setShowClosedModal(false)}
+              >
+                {isSpecialSaturday ? 'Ver Menú / Pre-ordenar' : 'Pre-ordenar'}
+              </button>
             </div>
-          </div>
-
-          <h2
-            className="fw-black text-uppercase mb-2"
-            style={{
-              color: '#f87171',
-              letterSpacing: '1px',
-              fontWeight: '900',
-              fontSize: '1.65rem'
-            }}
-          >
-            ¡HOLA! ESTAMOS CERRADOS
-          </h2>
-
-          <p className="text-secondary small mb-3">Nuestro horario de atención es:</p>
-
-          <div
-            className="p-3 mb-3 rounded-4 text-start mx-auto"
-            style={{
-              backgroundColor: 'rgba(28, 23, 19, 0.65)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              maxWidth: '340px',
-              fontSize: '0.85rem'
-            }}
-          >
-            {/* HORARIO DE ATENCIÓN DESGLOSADO */}
-            <div 
-              className="p-3 rounded-3 mb-3 text-start d-flex flex-column gap-2"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.08)' }}
-            >
-              <div className="d-flex justify-content-between align-items-center">
-                <span className="text-secondary small">Lunes:</span>
-                <span className="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25">Cerrado</span>
-              </div>
-              <div className="d-flex justify-content-between align-items-center">
-                <span className="text-secondary small">Martes:</span>
-                <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
-              </div>
-              <div className="d-flex justify-content-between align-items-center">
-                <span className="text-secondary small">Miércoles a Domingo:</span>
-                <span className="text-warning fw-bold small">1:00 PM – 10:00 PM</span>
-              </div>
-            </div>
-          </div>
-
-          <p className="fw-semibold text-light mb-1" style={{ fontSize: '0.92rem' }}>
-            Estamos cerrados por ahora, pero puedes pre-ordenar tu pedido.
-          </p>
-          <p className="text-secondary small mb-4" style={{ fontSize: '0.8rem' }}>
-            Tu orden quedará registrada y se preparará en cuanto abramos parrilla.
-          </p>
-
-          <button
-            type="button"
-            className="btn w-100 py-3 fw-bold text-uppercase"
-            style={{
-              backgroundColor: '#d97706',
-              color: '#ffffff',
-              borderRadius: '9999px',
-              fontSize: '0.95rem',
-              letterSpacing: '1px',
-              border: 'none',
-              boxShadow: '0 0 20px rgba(217, 119, 6, 0.45)'
-            }}
-            onClick={() => setShowClosedModal(false)}
-          >
-            Pre-ordenar
-          </button>
-        </div>
-      </Modal>
+          </Modal>
+        );
+      })()}
 
      {/* FOOTER CUMBRE FOOD */}
       <footer
