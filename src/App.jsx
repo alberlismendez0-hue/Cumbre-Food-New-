@@ -218,7 +218,12 @@ function App() {
 
   // Cierra el modal sin guardarlo en sessionStorage para que vuelva a salir al recargar
   const handleClosePromoModal = () => {
-    setShowPromoModal(false);
+    if (currentPromoIndex + 1 < todayPromos.length) {
+      setCurrentPromoIndex((prev) => prev + 1);
+      setPromoSelectionIndex(0);
+    } else {
+      setShowPromoModal(false);
+    }
   };
 
   const handleAddPromoToCart = () => {
@@ -2340,29 +2345,7 @@ const handleApplyCoupon = () => {
                 🔥 PROMO EXCLUSIVA DE HOY
               </span>
             </div>
-            {/* Selector entre Flyer 1 y Flyer 2 cuando hay más de una promo */}
-            {todayPromos.length > 1 && (
-              <div className="d-flex justify-content-center gap-2 mb-2">
-                {todayPromos.map((promo, idx) => (
-                  <button
-                    key={promo.id}
-                    type="button"
-                    onClick={() => {
-                      setCurrentPromoIndex(idx);
-                      setPromoSelectionIndex(0);
-                    }}
-                    className={`btn btn-sm rounded-pill px-3 fw-bold ${
-                      currentPromoIndex === idx
-                        ? 'btn-warning text-dark'
-                        : 'btn-outline-warning text-light'
-                    }`}
-                    style={{ fontSize: '0.76rem' }}
-                  >
-                    {idx === 0 ? '🍔 1. Pico Espejo' : '🍗 2. Pico Bonpland'}
-                  </button>
-                ))}
-              </div>
-            )}
+          
 
             {/* Imagen del Folleto más amplia para lectura clara */}
             <div
