@@ -78,6 +78,7 @@ const DAILY_PROMOS = [
     ],
     description: '1 por $7.00 o 2 por $12.00.'
   },
+  /*
   {
     id: 'promo-carne-pollo-domingo',
     days: [0], // Domingo
@@ -88,6 +89,32 @@ const DAILY_PROMOS = [
     choices: ['Carne', 'Pollo'],
     description: 'Elige tu favorita entre Carne o Pollo por solo $6.00.'
   }
+  */
+{
+    id: 'promo-bf-pico-espejo',
+    days: [5, 0], // Viernes y Domingo
+    name: 'Promo Black Friday - Pico Espejo',
+    image: '/promoblackfriday1.webp',
+    type: 'combo_qty',
+    options: [
+      { label: '1 Carne + Papas ($7.50)', qty: 1, price: 7.5 },
+      { label: '2 Carnes + Papas ($8.50)', qty: 1, price: 8.5 },
+      { label: '3 Carnes + Papas ($10.00)', qty: 1, price: 10.0 }
+    ],
+    description: 'Pan de papa 80g, carne de res, facilisitas Kraft, salsa M1 y mermelada de tocineta + papas francesas.'
+  },
+  {
+    id: 'promo-bf-pico-bonpland',
+    days: [5, 0], // Viernes y Domingo
+    name: 'Promo Black Friday - Pico Bonpland',
+    image: '/promoblackfriday2.webp',
+    type: 'combo_qty',
+    options: [
+      { label: 'Solo Hamburguesa ($6.99)', qty: 1, price: 6.99 },
+      { label: 'Combo con Papas y Refresco ($10.00)', qty: 1, price: 10.0 }
+    ],
+    description: 'Pan de papa 80g, 140g pechuga a la plancha, stick fries, salsa blanca con champiñones y tocineta, queso de año y pimienta.'
+  },
 ];
 
 const getTodayPromo = () => {
