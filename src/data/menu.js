@@ -194,7 +194,7 @@ export const menuItems = [
     price: 8.0,
     description:
       'Pan de papa 80 grs., 140 grs. de pernil, tomate y cebolla a la plancha, salsa M1 y facilistas kraft. Acompañado de 200 grs. de chips.',
-    image: '/sanguchitotradicionalnavidad.webp'
+    image: '/sanguchitotradicionalnavidad1.webp'
   },
   {
     id: 'sanguchito_navideno_cumbre',
@@ -203,7 +203,7 @@ export const menuItems = [
     price: 8.0,
     description:
       'Pan de papa 80 grs., 140 grs. de pernil, ensalada coleslaw y salsa bbq de la casa. Acompañado de 200 grs. de chips.',
-    image: '/sanguchitotranquinavidad.webp'
+    image: '/sanguchitotranquinavidad2.webp'
   },
   // --- ENTRADAS ---
   {
