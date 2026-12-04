@@ -45,6 +45,7 @@ export default function ProductCustomizerModal({
     product?.category === 'hamburguesas_carne' ||
     product?.category === 'hamburguesas_pollo' ||
     product?.category === 'hamburguesas_chuleta';
+    product?.category === 'navidad';
   const isChickenBurger = product?.category === 'hamburguesas_pollo';
   const isPicoEspejo = product?.id === 'h_pico_espejo' || product?.isPicoEspejo;
   const isCompetenciaBurger = product?.id === 'h_bonpland_competencia' || product?.isCompetenciaBurger;
