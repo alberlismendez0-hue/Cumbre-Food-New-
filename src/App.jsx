@@ -426,6 +426,17 @@ function App() {
         : []
     });
   };
+  const handleDecreaseDessertUpsell = (dessertId) => {
+    setCart((prevCart) =>
+      prevCart
+        .map((item) =>
+          item.id === dessertId
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  };
 
   const handleContinueFromDessertsToCheckout = () => {
     setShowDessertUpsell(false);
@@ -1318,19 +1329,69 @@ const handleApplyCoupon = () => {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    className="btn btn-sm fw-bold rounded-pill px-3 py-1 flex-shrink-0"
-                    style={{
-                      backgroundColor: qtyInCart > 0 ? '#22c55e' : '#d97706',
-                      color: qtyInCart > 0 ? '#000000' : '#ffffff',
-                      border: 'none',
-                      fontSize: '0.78rem'
-                    }}
-                    onClick={() => handleAddDessertUpsell(dessert)}
-                  >
-                    {qtyInCart > 0 ? `+ Agregar (${qtyInCart})` : '+ Agregar'}
-                  </button>
+                  {qtyInCart > 0 ? (
+                    <div
+                      className="d-flex align-items-center gap-2 rounded-pill px-2 py-1 flex-shrink-0"
+                      style={{
+                        backgroundColor: '#22c55e',
+                        color: '#000000'
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className="btn btn-sm p-0 fw-black d-flex align-items-center justify-content-center"
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          borderRadius: '50%',
+                          backgroundColor: 'rgba(0,0,0,0.18)',
+                          color: '#000000',
+                          border: 'none',
+                          fontSize: '0.95rem',
+                          lineHeight: 1
+                        }}
+                        onClick={() => handleDecreaseDessertUpsell(dessert.id)}
+                        aria-label="Restar postre"
+                      >
+                        −
+                      </button>
+                      <span className="fw-black px-1" style={{ fontSize: '0.85rem' }}>
+                        {qtyInCart}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn btn-sm p-0 fw-black d-flex align-items-center justify-content-center"
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          borderRadius: '50%',
+                          backgroundColor: 'rgba(0,0,0,0.18)',
+                          color: '#000000',
+                          border: 'none',
+                          fontSize: '0.95rem',
+                          lineHeight: 1
+                        }}
+                        onClick={() => handleAddDessertUpsell(dessert)}
+                        aria-label="Sumar postre"
+                      >
+                        +
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-sm fw-bold rounded-pill px-3 py-1 flex-shrink-0"
+                      style={{
+                        backgroundColor: '#d97706',
+                        color: '#ffffff',
+                        border: 'none',
+                        fontSize: '0.78rem'
+                      }}
+                      onClick={() => handleAddDessertUpsell(dessert)}
+                    >
+                      + Agregar
+                    </button>
+                  )}
                 </div>
               );
             })}
