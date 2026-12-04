@@ -132,21 +132,21 @@ const DESSERT_UPSELLS = [
     id: 'postre-torta-chocolate',
     name: 'Torta de Chocolate',
     price: 3.5,
-    image: '/chocolate.png',
+    image: '/chocolate.webp',
     note: null
   },
   {
     id: 'postre-torta-zanahoria',
     name: 'Torta de Zanahoria',
     price: 3.5,
-    image: '/zanahoria.png',
+    image: '/zanahoria.webp',
     note: null
   },
   {
     id: 'postre-galletas',
     name: 'Galletas',
     price: 3.0,
-    image: '/galletas.png',
+    image: '/galletas.webp',
     note: 'Pregunta por el sabor disponible'
   }
 ];
