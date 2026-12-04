@@ -126,6 +126,30 @@ const getTodayPromos = () => {
   const currentDay = venezuelaDate.getDay();
   return DAILY_PROMOS.filter((p) => p.days.includes(currentDay));
 };
+// Postres sugeridos antes de ir a pagar
+const DESSERT_UPSELLS = [
+  {
+    id: 'postre-torta-chocolate',
+    name: 'Torta de Chocolate',
+    price: 3.5,
+    image: '/torta_chocolate.webp',
+    note: null
+  },
+  {
+    id: 'postre-torta-zanahoria',
+    name: 'Torta de Zanahoria',
+    price: 3.5,
+    image: '/torta_zanahoria.webp',
+    note: null
+  },
+  {
+    id: 'postre-galletas',
+    name: 'Galletas',
+    price: 3.0,
+    image: '/galletas.webp',
+    note: 'Pregunta por el sabor disponible'
+  }
+];
 // Datos oficiales de pago de Cumbre Food
 const PAYMENT_INFO = {
   pagoMovil: {
@@ -387,6 +411,28 @@ function App() {
 
   const [showCart, setShowCart] = useState(false);
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
+  const [showDessertUpsell, setShowDessertUpsell] = useState(false);
+
+  const handleAddDessertUpsell = (dessert) => {
+    handleAddCustomizedToCart({
+      id: dessert.id,
+      name: dessert.name,
+      price: dessert.price,
+      quantity: 1,
+      image: dessert.image,
+      category: 'postres',
+      customizationDetails: dessert.note
+        ? [{ label: 'Nota', value: dessert.note }]
+        : []
+    });
+  };
+
+  const handleContinueFromDessertsToCheckout = () => {
+    setShowDessertUpsell(false);
+    setCheckoutStep(1);
+    setCurrentOrderId(generateOrderId());
+    setShowCheckoutModal(true);
+  };
   const [currentOrderId, setCurrentOrderId] = useState(() => generateOrderId());
 
   const [customizingProduct, setCustomizingProduct] = useState(null);
@@ -608,9 +654,7 @@ const handleApplyCoupon = () => {
 
   const handleOpenCheckout = () => {
     setShowCart(false);
-    setCheckoutStep(1);
-    setCurrentOrderId(generateOrderId());
-    setShowCheckoutModal(true);
+    setShowDessertUpsell(true);
   };
 
   const handleBackToCart = () => {
@@ -1177,6 +1221,153 @@ const handleApplyCoupon = () => {
           )}
         </Offcanvas.Body>
       </Offcanvas>
+
+      {/* PASO INTERMEDIO: SUGERENCIA DE POSTRES ANTES DE PAGAR */}
+      <Modal
+        show={showDessertUpsell}
+        onHide={() => setShowDessertUpsell(false)}
+        centered
+        contentClassName="border-0 bg-transparent"
+      >
+        <div
+          className="p-4 text-center text-white position-relative mx-auto"
+          style={{
+            backgroundColor: '#161311',
+            borderRadius: '24px',
+            border: '2px solid #d97706',
+            boxShadow: '0 25px 60px rgba(0, 0, 0, 0.92)',
+            width: '95%',
+            maxWidth: '440px'
+          }}
+        >
+          {/* Botón cerrar */}
+          <button
+            type="button"
+            className="btn-close btn-close-white position-absolute top-0 end-0 m-3"
+            onClick={() => setShowDessertUpsell(false)}
+            aria-label="Cerrar"
+          ></button>
+
+          <div className="mb-2">
+            <span
+              className="badge bg-warning text-dark fw-black text-uppercase px-3 py-1"
+              style={{ fontSize: '0.72rem', letterSpacing: '0.5px' }}
+            >
+              🍰 EL TOQUE DULCE
+            </span>
+          </div>
+
+          <h4 className="fw-black text-white mb-1" style={{ fontSize: '1.35rem' }}>
+            ¿Deseas agregar un postrecito?
+          </h4>
+          <p className="text-secondary small mb-3" style={{ fontSize: '0.82rem' }}>
+            Completa tu pedido antes de pasar al pago
+          </p>
+
+          {/* Tarjetas de postres */}
+          <div className="d-flex flex-column gap-2 mb-4 text-start">
+            {DESSERT_UPSELLS.map((dessert) => {
+              const qtyInCart = getBaseProductQuantityInCart(dessert.id);
+
+              return (
+                <div
+                  key={dessert.id}
+                  className="p-2 px-3 rounded-4 d-flex align-items-center justify-content-between gap-2"
+                  style={{
+                    backgroundColor: '#1f1a16',
+                    border:
+                      qtyInCart > 0
+                        ? '1.5px solid #22c55e'
+                        : '1px solid rgba(255, 255, 255, 0.1)'
+                  }}
+                >
+                  <div className="d-flex align-items-center gap-3">
+                    <img
+                      src={dessert.image}
+                      alt={dessert.name}
+                      className="rounded-3"
+                      style={{
+                        width: '54px',
+                        height: '54px',
+                        objectFit: 'cover',
+                        flexShrink: 0
+                      }}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/hero_background.jpg';
+                      }}
+                    />
+                    <div>
+                      <div className="fw-bold text-white" style={{ fontSize: '0.95rem' }}>
+                        {dessert.name}
+                      </div>
+                      <div className="fw-black text-warning" style={{ fontSize: '0.9rem' }}>
+                        ${dessert.price.toFixed(2)}{' '}
+                        <span className="text-secondary fw-normal" style={{ fontSize: '0.75rem' }}>
+                          ({formatBs(dessert.price)} Bs.)
+                        </span>
+                      </div>
+                      {dessert.note && (
+                        <div
+                          className="text-info fw-semibold mt-0.5"
+                          style={{ fontSize: '0.74rem' }}
+                        >
+                          💬 {dessert.note}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn btn-sm fw-bold rounded-pill px-3 py-1 flex-shrink-0"
+                    style={{
+                      backgroundColor: qtyInCart > 0 ? '#22c55e' : '#d97706',
+                      color: qtyInCart > 0 ? '#000000' : '#ffffff',
+                      border: 'none',
+                      fontSize: '0.78rem'
+                    }}
+                    onClick={() => handleAddDessertUpsell(dessert)}
+                  >
+                    {qtyInCart > 0 ? `+ Agregar (${qtyInCart})` : '+ Agregar'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Botones de navegación */}
+          <div className="d-flex flex-column gap-2">
+            <button
+              type="button"
+              className="btn w-100 py-2 fw-black text-uppercase"
+              style={{
+                backgroundColor: '#22c55e',
+                color: '#000000',
+                borderRadius: '9999px',
+                fontSize: '0.9rem',
+                border: 'none',
+                boxShadow: '0 0 14px rgba(34, 197, 94, 0.4)'
+              }}
+              onClick={handleContinueFromDessertsToCheckout}
+            >
+              Continuar a Pagar →
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-link text-secondary text-decoration-none py-1"
+              style={{ fontSize: '0.8rem' }}
+              onClick={() => {
+                setShowDessertUpsell(false);
+                setShowCart(true);
+              }}
+            >
+              ← Volver a Mi Mochila
+            </button>
+          </div>
+        </div>
+      </Modal>
 
       {/* FASE 2: MODAL DE CHECKOUT EN 2 PASOS */}
       <Modal
