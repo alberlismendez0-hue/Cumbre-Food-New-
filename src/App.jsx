@@ -91,7 +91,7 @@ const DAILY_PROMOS = [
     choices: ['Carne', 'Pollo'],
     description: 'Elige tu favorita entre Carne o Pollo por solo $6.00.'
   },
-  */
+ 
   {
     id: 'promo-bf-pico-espejo',
     days: [5, 0], // Viernes y Domingo
@@ -117,7 +117,9 @@ const DAILY_PROMOS = [
     ],
     description: 'Pan de papa 80g, 140g pechuga a la plancha, stick fries, salsa blanca con champiñones y tocineta, queso de año y pimienta.'
   }
+   */
 ];
+ 
 
 const getTodayPromos = () => {
   const venezuelaDate = new Date(
