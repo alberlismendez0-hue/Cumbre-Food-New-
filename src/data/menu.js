@@ -1,5 +1,6 @@
 export const categories = [
   { id: 'all', name: '🍽️ Todo', rawName: 'Todo', icon: '🍽️' },
+  { id: 'navidad', name: '🎄 Edición Navidad', rawName: 'Edición Navidad', icon: '🎄' },
   { id: 'entradas', name: '🍟 Entradas', rawName: 'Entradas', icon: '🍟' },
   { id: 'hamburguesas_carne', name: '🍔 Burgers Carne', rawName: 'Burgers Carne', icon: '🍔' },
   { id: 'hamburguesas_pollo', name: '🍗 Burgers Pollo', rawName: 'Burgers Pollo', icon: '🍗' },
@@ -184,6 +185,26 @@ export const ENTRADAS_SAUCE_OPTIONS = [
 ];
 
 export const menuItems = [
+
+  // --- EDICIÓN NAVIDAD ---
+  {
+    id: 'sanguchito_navideno_tradicional',
+    name: 'SANGUCHITO NAVIDEÑO TRADICIONAL',
+    category: 'navidad',
+    price: 8.0,
+    description:
+      'Pan de papa 80 grs., 140 grs. de pernil, tomate y cebolla a la plancha, salsa M1 y facilistas kraft. Acompañado de 200 grs. de chips.',
+    image: '/sanguchitotradicionalnavidad.webp'
+  },
+  {
+    id: 'sanguchito_navideno_cumbre',
+    name: 'SANGUCHITO NAVIDEÑO ESTILO CUMBRE',
+    category: 'navidad',
+    price: 8.0,
+    description:
+      'Pan de papa 80 grs., 140 grs. de pernil, ensalada coleslaw y salsa bbq de la casa. Acompañado de 200 grs. de chips.',
+    image: '/sanguchitotranquinavidad.webp'
+  },
   // --- ENTRADAS ---
   {
     id: 'ent_chips',
