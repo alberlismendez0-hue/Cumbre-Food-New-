@@ -201,7 +201,10 @@ const generateOrderId = () => {
 };
 
 // Reemplaza la comprobación del horario por esta:
- const checkIsOpen = () => {
+const FORCE_CLOSED_TODAY = true; // Cambia a false cuando vuelvan a abrir
+
+const checkIsOpen = () => {
+  if (FORCE_CLOSED_TODAY) return false;
   const now = new Date();
   const vzlaDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/Caracas' }));
   const day = vzlaDate.getDay(); // 0: Domingo, 1: Lunes, 2: Martes, ..., 6: Sábado
@@ -2830,14 +2833,15 @@ const handleApplyCoupon = () => {
                   </div>
 
                   <p className="fw-semibold text-light mb-1" style={{ fontSize: '0.92rem' }}>
-                    Estamos cerrados por ahora, pero puedes pre-ordenar tu pedido.
+                    Estamos cerrados por ahora. 
                   </p>
-                  <p className="text-secondary small mb-4" style={{ fontSize: '0.8rem' }}>
-                    Tu orden quedará registrada y se preparará en cuanto abramos parrilla.
-                  </p>
+        
+                
+
                 </>
               )}
-
+              
+              {/*
               <button
                 type="button"
                 className="btn w-100 py-3 fw-bold text-uppercase"
@@ -2853,7 +2857,8 @@ const handleApplyCoupon = () => {
                 onClick={() => setShowClosedModal(false)}
               >
                 {isSpecialSaturday ? 'Ver Menú / Pre-ordenar' : 'Pre-ordenar'}
-              </button>
+              </button>*/}
+
             </div>
           </Modal>
         );
