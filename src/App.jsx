@@ -201,7 +201,7 @@ const generateOrderId = () => {
 };
 
 // Reemplaza la comprobación del horario por esta:
-const FORCE_CLOSED_TODAY = true; // Cambia a false cuando vuelvan a abrir
+const FORCE_CLOSED_TODAY = false; // Cambia a false cuando vuelvan a abrir
 
 const checkIsOpen = () => {
   if (FORCE_CLOSED_TODAY) return false;
