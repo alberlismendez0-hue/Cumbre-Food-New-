@@ -45,6 +45,7 @@ const VENEZUELAN_BANKS = [
 
 // Configuración de promociones automáticas por día (0 = Domingo, 3 = Miércoles, 4 = Jueves, 5 = Viernes)
 const DAILY_PROMOS = [
+  /*
   {
     id: 'promo-cheese-miercoles',
     days: [3], // Miércoles
@@ -54,6 +55,7 @@ const DAILY_PROMOS = [
     price: 8.0,
     description: 'Cheese Burger especial de Miércoles.'
   },
+  */
   {
     id: 'promo-humboldt-jueves',
     days: [4], // Jueves
