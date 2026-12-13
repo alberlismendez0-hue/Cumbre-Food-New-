@@ -214,11 +214,9 @@ const checkIsOpen = () => {
   const minutes = vzlaDate.getMinutes();
   const currentTime = hours + minutes / 60;
 
-  // Lunes (1): Cerrado todo el día
-  /*if (day === 1) return false;
-  */
-  // Lunes (1) o Sábado (6 - cierre especial): Cerrado todo el día
-  if (day === 1 || day === 6) return false;
+  
+ // Lunes (1): Cerrado todo el día
+  if (day === 1) return false;
 
   // Martes (2): 5:00 PM (17:00) a 10:00 PM (22:00)
   if (day === 2) {
