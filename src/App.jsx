@@ -213,6 +213,13 @@ const checkIsOpen = () => {
   const hours = vzlaDate.getHours();
   const minutes = vzlaDate.getMinutes();
   const currentTime = hours + minutes / 60;
+  const month = vzlaDate.getMonth() + 1; // 1 = Enero, 12 = Diciembre
+  const date = vzlaDate.getDate();
+
+  // Horario especial: 25 de diciembre y 1 de enero (5:00 PM a 10:00 PM)
+  if ((month === 12 && date === 25) || (month === 1 && date === 1)) {
+    return currentTime >= 17 && currentTime < 22;
+  }
 
   
  // Lunes (1) y Martes (2): 5:00 PM (17:00) a 10:00 PM (22:00)
@@ -2765,7 +2772,21 @@ const handleApplyCoupon = () => {
             ¡HOLA! ESTAMOS CERRADOS
           </h2>
 
-          <p className="text-secondary small mb-3">Nuestro horario de atención es:</p>
+          
+          <div
+            className="px-3 py-2 mb-3 rounded-pill d-inline-flex align-items-center justify-content-center gap-2 mx-auto"
+            style={{
+              backgroundColor: 'rgba(217, 119, 6, 0.14)',
+              border: '1px solid rgba(245, 158, 11, 0.35)',
+              fontSize: '0.8rem'
+            }}
+          >
+            <span className="text-warning fw-bold">
+              🎄 Aprovecha nuestro horario navideño: ¡abrimos los LUNES!
+            </span>
+          </div>
+
+          <p className="text-secondary small mb-2">Nuestro horario de atención es:</p>
 
           <div
             className="p-3 mb-3 rounded-4 text-start mx-auto"
@@ -2776,9 +2797,12 @@ const handleApplyCoupon = () => {
               fontSize: '0.85rem'
             }}
           >
-            <div 
+            <div
               className="p-3 rounded-3 text-start d-flex flex-column gap-2"
-              style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.08)' }}
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                border: '1px solid rgba(255, 255, 255, 0.08)'
+              }}
             >
               <div className="d-flex justify-content-between align-items-center">
                 <span className="text-secondary small">Lunes y Martes:</span>
@@ -2787,6 +2811,17 @@ const handleApplyCoupon = () => {
               <div className="d-flex justify-content-between align-items-center">
                 <span className="text-secondary small">Miércoles a Domingo:</span>
                 <span className="text-warning fw-bold small">1:00 PM – 10:00 PM</span>
+              </div>
+
+              <hr className="my-1 border-secondary opacity-25" />
+
+              <div className="d-flex justify-content-between align-items-center">
+                <span className="text-light small">🎄 25 de Diciembre:</span>
+                <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
+              </div>
+              <div className="d-flex justify-content-between align-items-center">
+                <span className="text-light small">🎆 1 de Enero:</span>
+                <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
               </div>
             </div>
           </div>
