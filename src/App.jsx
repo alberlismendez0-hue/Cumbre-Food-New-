@@ -215,11 +215,8 @@ const checkIsOpen = () => {
   const currentTime = hours + minutes / 60;
 
   
- // Lunes (1): Cerrado todo el día
-  if (day === 1) return false;
-
-  // Martes (2): 5:00 PM (17:00) a 10:00 PM (22:00)
-  if (day === 2) {
+ // Lunes (1) y Martes (2): 5:00 PM (17:00) a 10:00 PM (22:00)
+  if (day === 1 || day === 2) {
     return currentTime >= 17 && currentTime < 22;
   }
 
@@ -2784,11 +2781,7 @@ const handleApplyCoupon = () => {
               style={{ backgroundColor: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.08)' }}
             >
               <div className="d-flex justify-content-between align-items-center">
-                <span className="text-secondary small">Lunes:</span>
-                <span className="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25">Cerrado</span>
-              </div>
-              <div className="d-flex justify-content-between align-items-center">
-                <span className="text-secondary small">Martes:</span>
+                <span className="text-secondary small">Lunes y Martes:</span>
                 <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
               </div>
               <div className="d-flex justify-content-between align-items-center">
