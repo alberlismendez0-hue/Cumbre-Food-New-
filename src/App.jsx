@@ -2782,7 +2782,7 @@ const handleApplyCoupon = () => {
             }}
           >
             <span className="text-warning fw-bold">
-              🎄 Aprovecha nuestro horario navideño: ¡abrimos los LUNES!
+              Aprovecha nuestro horario navideño: ¡abrimos los LUNES!
             </span>
           </div>
 
@@ -2816,11 +2816,11 @@ const handleApplyCoupon = () => {
               <hr className="my-1 border-secondary opacity-25" />
 
               <div className="d-flex justify-content-between align-items-center">
-                <span className="text-light small">🎄 25 de Diciembre:</span>
+                <span className="text-light small">25 de Diciembre:</span>
                 <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
               </div>
               <div className="d-flex justify-content-between align-items-center">
-                <span className="text-light small">🎆 1 de Enero:</span>
+                <span className="text-light small">1 de Enero:</span>
                 <span className="text-warning fw-bold small">5:00 PM – 10:00 PM</span>
               </div>
             </div>
