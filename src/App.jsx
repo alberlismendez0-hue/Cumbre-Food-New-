@@ -216,6 +216,11 @@ const checkIsOpen = () => {
   const month = vzlaDate.getMonth() + 1; // 1 = Enero, 12 = Diciembre
   const date = vzlaDate.getDate();
 
+  // Cerrado todo el día: 24 y 31 de diciembre
+  if (month === 12 && (date === 24 || date === 31)) {
+    return false;
+  }
+
   // Horario especial: 25 de diciembre y 1 de enero (5:00 PM a 10:00 PM)
   if ((month === 12 && date === 25) || (month === 1 && date === 1)) {
     return currentTime >= 17 && currentTime < 22;
@@ -2814,6 +2819,11 @@ const handleApplyCoupon = () => {
               </div>
 
               <hr className="my-1 border-secondary opacity-25" />
+              
+              <div className="d-flex justify-content-between align-items-center">
+                <span className="text-light small">🎄 24 y 31 de Diciembre:</span>
+                <span className="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25">Cerrado</span>
+              </div>
 
               <div className="d-flex justify-content-between align-items-center">
                 <span className="text-light small">25 de Diciembre:</span>
