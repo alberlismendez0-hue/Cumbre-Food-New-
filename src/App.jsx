@@ -2610,7 +2610,7 @@ const handleApplyCoupon = () => {
                 className="badge bg-warning text-dark fw-black text-uppercase px-3 py-1"
                 style={{ fontSize: '0.74rem', letterSpacing: '0.5px' }}
               >
-                🔥 PROMO BLACK FRIDAY 
+                
               </span>
             </div>
           
@@ -2819,7 +2819,7 @@ const handleApplyCoupon = () => {
               </div>
 
               <hr className="my-1 border-secondary opacity-25" />
-              
+
               <div className="d-flex justify-content-between align-items-center">
                 <span className="text-light small">🎄 24 y 31 de Diciembre:</span>
                 <span className="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25">Cerrado</span>
